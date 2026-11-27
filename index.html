@@ -962,7 +962,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* ============================================================
    수호 AI 오피스 — app logic
    ============================================================ */
-var APP_VERSION = '2026.11.27.2';
+var APP_VERSION = '2026.11.27.3';
 var KEY = 'suho-ai-office.v1';
 var TABS = ['map','meeting','dashboard','calendar','limits','lotto'];
 var NAV = [
@@ -2963,6 +2963,9 @@ function botRosterHTML(){
     '<div class="row-between" style="margin-bottom:4px"><span class="h3">🤖 봇 명부</span>' +
       '<span class="pill">' + state.chat.bots.length + '명 · ' + (state.chat.auto ? '자동응답 ON' : '자동응답 OFF') + '</span></div>' +
     rows +
+    '<p class="muted" style="font-size:10.6px; margin:8px 0 0; line-height:1.5">' +
+      '지금 답장은 이 브라우저에서 도는 로컬 시뮬레이션이에요. AI 서버를 연결하면 실제 봇 답장으로 바뀝니다.' +
+    '</p>' +
   '</section>';
 }
 
