@@ -1128,7 +1128,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* ============================================================
    수호 AI 오피스 — app logic
    ============================================================ */
-var APP_VERSION = '2026.11.27.7';
+var APP_VERSION = '2026.11.27.8';
 var KEY = 'suho-ai-office.v1';
 var TABS = ['map','meeting','dashboard','calendar','limits','lotto'];
 var NAV = [
@@ -2083,14 +2083,14 @@ var MAP_AGENTS = [
 /* style 별로 캐릭터가 돌아다닐 수 있는 구역 (x·y·폭·높이 %) */
 var ZONE_RECTS = {
   basic: [
-    {x:5,  y:14, w:26, h:56},
-    {x:38, y:13, w:29, h:64},
-    {x:72, y:44, w:24, h:44}
+    {x:7,  y:16, w:23, h:52},
+    {x:38, y:14, w:28, h:60},
+    {x:73, y:45, w:22, h:42}
   ],
   clay: [
-    {x:8,  y:32, w:25, h:38},
-    {x:36, y:20, w:28, h:48},
-    {x:66, y:34, w:29, h:54}
+    {x:9,  y:42, w:24, h:32},
+    {x:39, y:27, w:24, h:40},
+    {x:67, y:38, w:27, h:48}
   ]
 };
 
@@ -2124,7 +2124,7 @@ function mapPickTarget(b){
   var p = mapRun.pos[b.id];
   if(!p) return;
   var r = mapRect(b.zone);
-  if(Math.random() < 0.18){
+  if(Math.random() < 0.12){
     var other = mapRect((b.zone + 1 + Math.floor(Math.random() * 2)) % 3);
     if(other) r = other;
   }
@@ -2233,7 +2233,8 @@ function mapClock(force){
 
 function setMapStyle(v){
   var next = v === 'clay' ? 'clay' : 'basic';
-  if(mapStyle() === next) return;
+  var prev = mapStyle();
+  if(prev === next) return;
   state.mapStyle = next;
   persist();
   var root = $('#officeMap');
@@ -2250,7 +2251,22 @@ function setMapStyle(v){
     if(sel){ if(!btns[j].classList.contains('on')) btns[j].classList.add('on'); }
     else if(btns[j].classList.contains('on')) btns[j].classList.remove('on');
   }
-  for(var k = 0; k < MAP_AGENTS.length; k++) mapPickTarget(MAP_AGENTS[k]);
+  if(mapRun.inited){
+    for(var k = 0; k < MAP_AGENTS.length; k++){
+      var b = MAP_AGENTS[k];
+      var p = mapRun.pos[b.id];
+      var from = (ZONE_RECTS[prev] || ZONE_RECTS.basic)[b.zone];
+      var to = (ZONE_RECTS[next] || ZONE_RECTS.basic)[b.zone];
+      if(p && from && to){
+        p.x = to.x + ((p.x - from.x) / from.w) * to.w;
+        p.y = to.y + ((p.y - from.y) / from.h) * to.h;
+        p.x = Math.max(to.x + 2, Math.min(to.x + to.w - 2, p.x));
+        p.y = Math.max(to.y + 2, Math.min(to.y + to.h - 2, p.y));
+        mapApplyPos(mapRun.els[b.id], p);
+      }
+      mapPickTarget(b);
+    }
+  }
   toast(next === 'clay' ? '🧸 클레이 휴게실로 바꿨어요' : '🏢 기본 오피스로 돌아왔어요');
 }
 function toggleMapMove(){
