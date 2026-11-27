@@ -992,6 +992,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   white-space:nowrap; line-height:1.25;
   -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
 }
+.olab-n{
+  min-width:14px; height:14px; padding:0 4px; border-radius:999px;
+  background:#D8442C; color:#fff; font-size:9px; font-weight:800; line-height:1;
+  display:inline-grid; place-items:center;
+}
 .ozone[data-zone="1"] .olab{left:50%; transform:translateX(-50%);}
 .ozone[data-zone="2"] .olab{left:auto; right:5px;}
 
@@ -1128,7 +1133,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* ============================================================
    수호 AI 오피스 — app logic
    ============================================================ */
-var APP_VERSION = '2026.11.27.8';
+var APP_VERSION = '2026.11.27.9';
 var KEY = 'suho-ai-office.v1';
 var TABS = ['map','meeting','dashboard','calendar','limits','lotto'];
 var NAV = [
@@ -2334,10 +2339,13 @@ function mapZonesHTML(){
     var room = mapRoomAt(i);
     var fb = MAP_ZONE_FALLBACK[i];
     var label = room ? (room.emoji + ' ' + room.name) : (fb.emoji + ' ' + fb.name);
+    var u = room ? unreadOf(room.id) : 0;
     out += '<button type="button" class="ozone" data-zone="' + i + '"' +
       (room ? ' data-act="map-zone" data-room="' + esc(room.id) + '"' : '') +
-      ' aria-label="' + esc(label) + ' 입장">' +
-      '<span class="olab">' + esc(label) + '</span>' +
+      ' aria-label="' + esc(label) + (u ? ' · 안읽음 ' + u : '') + ' 입장">' +
+      '<span class="olab">' + esc(label) +
+        (u ? '<span class="olab-n" aria-label="안읽음 ' + u + '">' + u + '</span>' : '') +
+      '</span>' +
     '</button>';
   }
   return out;
