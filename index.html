@@ -962,7 +962,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* ============================================================
    수호 AI 오피스 — app logic
    ============================================================ */
-var APP_VERSION = '2026.11.27.5';
+var APP_VERSION = '2026.11.27.6';
 var KEY = 'suho-ai-office.v1';
 var TABS = ['map','meeting','dashboard','calendar','limits','lotto'];
 var NAV = [
@@ -1195,6 +1195,8 @@ function toggleTheme(){
 function render(){
   applyTheme();
   renderNav();
+  var chatFocused = false;
+  try{ chatFocused = !!(document.activeElement && document.activeElement.id === 'chatInput'); }catch(e){}
   var html = '';
   if(state.tab === 'limits') html = viewLimits();
   else if(state.tab === 'dashboard') html = viewDashboard();
@@ -1205,6 +1207,16 @@ function render(){
   $('#view').innerHTML = html;
   updateBellDot();
   if(state.tab === 'meeting') scrollChatBottom();
+  if(chatFocused){
+    var ci = $('#chatInput');
+    if(ci && ci.focus){
+      try{
+        ci.focus();
+        var L = ci.value ? ci.value.length : 0;
+        if(ci.setSelectionRange) ci.setSelectionRange(L, L);
+      }catch(e){}
+    }
+  }
   if(ui.notifyOpen) renderNotify();
   if(ui.focusId){
     var el = document.getElementById(ui.focusId);
