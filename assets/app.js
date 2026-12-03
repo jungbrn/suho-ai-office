@@ -403,7 +403,7 @@ function renderFocusMini() {
   const max = Math.max(60, ...days.map(x => x.mins));
   const names = ['일','월','화','수','목','금','토'];
   $('#miniWeekBars').innerHTML = days.map(x => `
-    <div class="wc-col"><div class="wc-bar ${x.today ? 'today' : ''}" style="height:${Math.max(3, Math.round(x.mins / max * 100))}%"></div>
+    <div class="wc-col ${x.mins ? 'has' : ''}"><div class="wc-bar ${x.today ? 'today' : ''}" style="height:${Math.max(3, Math.round(x.mins / max * 100))}%"></div>
     <em>${names[x.d.getDay()]}</em></div>`).join('');
   $('#miniWeekTotal').textContent = `${days.reduce((a, x) => a + x.mins, 0)}m`;
 }
