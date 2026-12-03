@@ -996,7 +996,8 @@ class Campus {
         this.newTarget(a);
         a.pause = rand(1.4, 4);
         const active = this.agents.filter(x => x.id !== a.id && x.bubble && this.t < x.bubbleUntil).length;
-        if (Math.random() < 0.45 && active < 3) {
+        const maxBubbles = this.scale < 0.45 ? 2 : 3;
+        if (Math.random() < 0.45 && active < maxBubbles) {
           a.bubble = pick(AGENT_BY_ID[a.id].status);
           a.bubbleUntil = this.t + rand(3.5, 6);
         }
@@ -1372,16 +1373,18 @@ class Campus {
     ctx.fillStyle = 'rgba(255,255,255,.5)';
     ctx.fillRect(p.x - bw / 2 + 2 * s, y + 5 * s, bw - 4 * s, 1 * s);
 
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.font = `500 ${Math.max(7, 8.6 * s)}px "JetBrains Mono", monospace`;
-    ctx.lineWidth = 2.6 * s;
-    ctx.strokeStyle = this.theme === 'light' ? 'rgba(255,255,255,.85)' : 'rgba(5,6,9,.85)';
-    try { ctx.letterSpacing = `${0.8 * s}px`; } catch (e) {}
-    ctx.strokeText(name, p.x, p.y + 14 * s);
-    ctx.fillStyle = selected ? P.textStrong : (this.theme === 'light' ? this.shade(a.color, -.32) : hexA(a.color, .95));
-    ctx.fillText(name, p.x, p.y + 14 * s);
-    ctx.restore();
+    if (this.scale >= 0.46 || selected) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.font = `500 ${Math.max(7, 8.6 * s)}px "JetBrains Mono", monospace`;
+      ctx.lineWidth = 2.6 * s;
+      ctx.strokeStyle = this.theme === 'light' ? 'rgba(255,255,255,.85)' : 'rgba(5,6,9,.85)';
+      try { ctx.letterSpacing = `${0.8 * s}px`; } catch (e) {}
+      ctx.strokeText(name, p.x, p.y + 14 * s);
+      ctx.fillStyle = selected ? P.textStrong : (this.theme === 'light' ? this.shade(a.color, -.32) : hexA(a.color, .95));
+      ctx.fillText(name, p.x, p.y + 14 * s);
+      ctx.restore();
+    }
 
     if (a.bubble && this.t < a.bubbleUntil) this.drawBubble(a, p, P, s);
   }

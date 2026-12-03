@@ -737,7 +737,7 @@ html[data-theme="light"] .toast{background:#101422;color:#f2f4fb}
   h1{font-size:26px}
   .vitals{grid-template-columns:1fr 1fr}
   .span-3,.span-4,.span-5,.span-7,.span-12{grid-column:span 12}
-  .campus-frame{height:64vh;min-height:440px}
+  .campus-frame{height:58vh;min-height:380px}
   .campus-hint{display:none}
   .inspector{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:58%}
   .campus-legend{max-width:calc(100% - 20px);left:10px;bottom:10px}
