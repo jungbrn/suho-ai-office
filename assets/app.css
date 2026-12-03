@@ -330,6 +330,15 @@ html[data-theme="light"] .card{background:linear-gradient(180deg,#fff, #fbfcff)}
 .next-task{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
 .next-task::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--amber);flex:none}
 
+.week-chart{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.wc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.wc-head b{font-family:var(--mono);font-size:10.5px;color:var(--text-2);font-weight:500}
+.wc-bars{display:flex;align-items:flex-end;gap:5px;height:52px}
+.wc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.wc-bar{width:100%;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,rgba(255,184,107,.85),rgba(255,184,107,.12));min-height:2px}
+.wc-bar.today{background:linear-gradient(180deg,#ffb86b,rgba(255,184,107,.35));box-shadow:0 0 10px rgba(255,184,107,.25)}
+.wc-col em{font-style:normal;font-family:var(--mono);font-size:7.5px;color:var(--faint)}
+
 /* ---- war room mini ---- */
 .warroom-mini{display:flex;flex-direction:column;gap:10px}
 .wm-msg{display:flex;gap:8px;align-items:flex-start}

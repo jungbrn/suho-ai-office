@@ -389,6 +389,23 @@ function renderFocusMini() {
   btn.innerHTML = `${icon(f.endsAt ? 'i-pause' : 'i-play')}${f.endsAt ? '정지' : '시작'}`;
   const next = state.tasks.find(t => !t.done);
   $('#miniNextTask').textContent = next ? next.text : '다음 할 일이 없습니다';
+
+  // last 7 days focus
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const key = dayKey(d);
+    const mins = key === (state.focus.today?.date || dayKey())
+      ? (state.focus.today?.mins || 0)
+      : state.focus.sessions.filter(s => dayKey(new Date(s.at)) === key).reduce((a, s) => a + s.mins, 0);
+    days.push({ d, mins, today: i === 0 });
+  }
+  const max = Math.max(60, ...days.map(x => x.mins));
+  const names = ['일','월','화','수','목','금','토'];
+  $('#miniWeekBars').innerHTML = days.map(x => `
+    <div class="wc-col"><div class="wc-bar ${x.today ? 'today' : ''}" style="height:${Math.max(3, Math.round(x.mins / max * 100))}%"></div>
+    <em>${names[x.d.getDay()]}</em></div>`).join('');
+  $('#miniWeekTotal').textContent = `${days.reduce((a, x) => a + x.mins, 0)}m`;
 }
 
 function renderWarroomMini() {
