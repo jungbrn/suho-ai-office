@@ -293,6 +293,7 @@ function renderVitals() {
 }
 
 function renderMissionMini() {
+  const doneLabel = `${state.history.length}건<em>완료</em>`;
   const rows = MISSIONS.slice(0, 5).map(m => {
     const meta = state.missionMeta[m.id] || {};
     const done = (meta.runs || 0) > 0;
@@ -306,6 +307,14 @@ function renderMissionMini() {
     </button>`;
   }).join('');
   $('#missionListMini').innerHTML = rows;
+
+  const saved = state.history.reduce((a, h) => a + (h.saved || 0), 0);
+  const tokens = state.history.reduce((a, h) => a + (h.tokens || 0), 0);
+  const stats = $('#missionStats');
+  if (stats) stats.innerHTML = `
+    <div><span>TODAY</span><b>${doneLabel}</b></div>
+    <div><span>SAVED</span><b>${saved >= 60 ? Math.floor(saved/60) + 'h ' + (saved%60) + 'm' : saved + 'm'}</b></div>
+    <div><span>TOKENS</span><b>${fmtTokens(tokens)}</b></div>`;
 }
 
 function hexA(hex, a) {
@@ -345,6 +354,10 @@ function renderTelemetryMini() {
   const pct = Math.round(proj / Math.max(1, t.quota) * 100);
   $('#miniForecast').textContent = `${pct}%`;
   $('#miniForecastNote').textContent = pct > 100 ? '초과 위험' : pct > 85 ? '주의' : '안정권';
+  const resets = state.services.slice().sort((a,b) => a.resetDays - b.resetDays).slice(0,3);
+  $('#miniResets').innerHTML = resets.map(s => `
+    <div class="reset-row"><i style="background:${s.color}"></i><span>${esc(s.name)} 리셋</span>
+    <b class="${s.resetDays <= 2 ? 'hot' : ''}">D-${s.resetDays}</b></div>`).join('');
 }
 
 function donutSVG(items, size, stroke, centerHTML) {
