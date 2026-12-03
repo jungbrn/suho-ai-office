@@ -1375,9 +1375,12 @@ class Campus {
     ctx.save();
     ctx.textAlign = 'center';
     ctx.font = `500 ${Math.max(7, 8.6 * s)}px "JetBrains Mono", monospace`;
-    ctx.fillStyle = selected ? P.textStrong : (this.theme === 'light' ? this.shade(a.color, -.32) : hexA(a.color, .95));
+    ctx.lineWidth = 2.6 * s;
+    ctx.strokeStyle = this.theme === 'light' ? 'rgba(255,255,255,.85)' : 'rgba(5,6,9,.85)';
     try { ctx.letterSpacing = `${0.8 * s}px`; } catch (e) {}
-    ctx.fillText(name, p.x, p.y + 12 * s);
+    ctx.strokeText(name, p.x, p.y + 14 * s);
+    ctx.fillStyle = selected ? P.textStrong : (this.theme === 'light' ? this.shade(a.color, -.32) : hexA(a.color, .95));
+    ctx.fillText(name, p.x, p.y + 14 * s);
     ctx.restore();
 
     if (a.bubble && this.t < a.bubbleUntil) this.drawBubble(a, p, P, s);
