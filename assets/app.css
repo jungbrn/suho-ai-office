@@ -360,7 +360,7 @@ html[data-theme="light"] .card{background:linear-gradient(180deg,#fff, #fbfcff)}
 /* ===================== CAMPUS ===================== */
 .campus-shell{margin-top:2px}
 .campus-frame{
-  position:relative;height:min(73vh,740px);min-height:520px;border-radius:22px;overflow:hidden;
+  position:relative;height:min(78vh,900px);min-height:520px;border-radius:22px;overflow:hidden;
   border:1px solid var(--line);
   background:
     radial-gradient(900px 500px at 50% 0%, rgba(124,140,255,.10), transparent 65%),
